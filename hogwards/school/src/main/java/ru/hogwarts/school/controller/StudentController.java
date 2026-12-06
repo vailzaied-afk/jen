@@ -85,4 +85,30 @@ public class StudentController {
         return studentService.getAverageAgeOfStudents();
     }
 
+    @GetMapping("/print-parallel")
+    public void printStudentsParallel() {
+        List<Student> students = (List<Student>) studentService.getAllStudents();
+
+        if (students.size() < 6) {
+            System.out.println("В базе данных меньше 6 студентов.");
+            return;
+        }
+
+        System.out.println(students.get(0).getName());
+        System.out.println(students.get(1).getName());
+
+        new Thread(() -> {
+            System.out.println(students.get(2).getName());
+            System.out.println(students.get(3).getName());
+        }).start();
+
+        new Thread(() -> {
+            System.out.println(students.get(4).getName());
+            System.out.println(students.get(5).getName());
+        }).start();
+    }
+    private synchronized void printNameSynchronized(String name) {
+        System.out.println(name);
+    }
+
 }
