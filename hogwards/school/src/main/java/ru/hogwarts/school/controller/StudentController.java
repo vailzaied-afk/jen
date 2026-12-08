@@ -107,6 +107,7 @@ public class StudentController {
             System.out.println(students.get(5).getName());
         }).start();
     }
+    @GetMapping("/print-synchronized")
     private synchronized void printNameSynchronized(String name) {
         System.out.println(name);
     }
