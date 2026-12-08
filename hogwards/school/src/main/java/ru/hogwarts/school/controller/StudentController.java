@@ -76,5 +76,40 @@ public class StudentController {
         return ResponseEntity.ok(student.getFaculty());
 
     }
+    @GetMapping("/names-starting-with-a")
+    public List<String> getStudentNamesStartingWithA() {
+        return studentService.getStudentNamesStartingWithA();
+    }
+    @GetMapping("/average-age")
+    public Double getAverageAgeOfStudents() {
+        return studentService.getAverageAgeOfStudents();
+    }
+
+    @GetMapping("/print-parallel")
+    public void printStudentsParallel() {
+        List<Student> students = (List<Student>) studentService.getAllStudents();
+
+        if (students.size() < 6) {
+            System.out.println("В базе данных меньше 6 студентов.");
+            return;
+        }
+
+        System.out.println(students.get(0).getName());
+        System.out.println(students.get(1).getName());
+
+        new Thread(() -> {
+            System.out.println(students.get(2).getName());
+            System.out.println(students.get(3).getName());
+        }).start();
+
+        new Thread(() -> {
+            System.out.println(students.get(4).getName());
+            System.out.println(students.get(5).getName());
+        }).start();
+    }
+    @GetMapping("/print-synchronized")
+    private synchronized void printNameSynchronized(String name) {
+        System.out.println(name);
+    }
 
 }
